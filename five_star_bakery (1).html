@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIVE STAR BAKERY — Freshly Baked Happiness, Every Day!</title>
+
+  <!-- Google Fonts: Cinzel, Playfair Display & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0a0a',
+            charcoal: '#111111',
+            gold: {
+              light: '#ffd700',
+              DEFAULT: '#d4af37',
+              dark: '#aa801f',
+            },
+            cream: '#f8f3e6',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Golden Gradients & Luxurious Details */
+    body {
+      background-color: #0a0a0a;
+      color: #f8f3e6;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #ffd700 0%, #d4af37 45%, #aa801f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #ffd700 0%, #d4af37 50%, #aa801f 100%);
+      color: #0a0a0a;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(255, 215, 0, 0.55);
+      filter: brightness(1.08);
+    }
+
+    .gold-border-card {
+      background: linear-gradient(145deg, #161616, #0d0d0d);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      transition: all 0.35s ease;
+    }
+
+    .gold-border-card:hover {
+      border-color: #ffd700;
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.18);
+      transform: translateY(-4px);
+    }
+
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, #ffd700, #d4af37, transparent);
+    }
+
+    .logo-ring {
+      border: 2px solid #d4af37;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Subtle shimmer animation for special offer ribbon */
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .shimmer-ribbon {
+      background: linear-gradient(90deg, #aa801f 0%, #ffd700 25%, #d4af37 50%, #ffd700 75%, #aa801f 100%);
+      background-size: 200% auto;
+      animation: shimmer 6s linear infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ffd700; }
+
+    /* Cart Drawer Transition */
+    #cartDrawer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- TOP SPECIAL OFFER ANNOUNCEMENT BAR -->
+  <div class="shimmer-ribbon text-obsidian text-xs sm:text-sm font-semibold py-2 px-4 text-center tracking-wide">
+    <i class="fa-solid fa-star mr-1"></i>
+    LIMITED TIME OFFER: <strong>GET 20% OFF ON ALL BAKERY ITEMS!</strong> Use Code:
+    <span class="bg-obsidian text-gold-light px-2 py-0.5 rounded-full ml-1 font-bold tracking-wider">FIVE20</span>
+    <i class="fa-solid fa-star ml-1"></i>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden logo-ring bg-obsidian flex items-center justify-center shrink-0">
+            <img
+              src="92117786-2ea8-4eb6-af5d-51dde220ef6c.jpg"
+              alt="FIVE STAR BAKERY Logo"
+              class="brand-logo-img w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <!-- Fallback Golden SVG Emblem -->
+            <div style="display:none;" class="brand-logo-fallback w-full h-full items-center justify-center flex-col bg-obsidian text-gold-light">
+              <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="29" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="3 2"/>
+                <path d="M18 23l3-6 3 6-4-3h4l-6 3z" fill="#ffd700"/>
+                <path d="M32 10l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L32 10z" fill="#ffd700"/>
+                <path d="M16 40c0-8 7-13 16-13s16 5 16 13H16z" fill="#d4af37"/>
+                <rect x="14" y="42" width="36" height="4" rx="2" fill="#ffd700"/>
+              </svg>
+            </div>
+          </div>
+          <div class="leading-tight">
+            <h1 class="font-cinzel text-base sm:text-xl font-bold gold-text tracking-wider">FIVE STAR BAKERY</h1>
+            <p class="text-[10px] sm:text-xs text-gold/80 tracking-[0.2em] uppercase">Premium Quality</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+          <a href="#home" class="text-cream hover:text-gold-light transition-colors">Home</a>
+          <a href="#about" class="text-cream hover:text-gold-light transition-colors">About Us</a>
+          <a href="#products" class="text-cream hover:text-gold-light transition-colors">Our Products</a>
+          <a href="#offers" class="text-cream hover:text-gold-light transition-colors">Special Offers</a>
+          <a href="#gallery" class="text-cream hover:text-gold-light transition-colors">Gallery</a>
+          <a href="#contact" class="text-cream hover:text-gold-light transition-colors">Contact Us</a>
+        </nav>
+
+        <!-- Actions: Cart Button + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button
+            id="openCartBtn"
+            aria-label="Open Shopping Cart"
+            class="relative flex items-center gap-2 px-4 py-2.5 rounded-full border border-gold/60 bg-charcoal hover:bg-gold/15 text-gold-light transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-bag-shopping text-base"></i>
+            <span class="hidden sm:inline text-xs font-semibold uppercase tracking-wider">Cart</span>
+            <span
+              id="cartBadge"
+              class="absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1 rounded-full bg-gold-light text-obsidian text-xs font-bold flex items-center justify-center shadow-lg"
+            >0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            aria-label="Toggle Menu"
+            class="lg:hidden w-11 h-11 rounded-xl border border-gold/40 bg-charcoal text-gold-light flex items-center justify-center hover:bg-gold/10 transition"
+          >
+            <i id="menuIcon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-charcoal border-t border-gold/25 px-6 py-4 space-y-3">
+      <a href="#home" class="mobile-link block py-2 text-cream hover:text-gold-light border-b border-gold/10">Home</a>
+      <a href="#about" class="mobile-link block py-2 text-cream hover:text-gold-light border-b border-gold/10">About Us</a>
+      <a href="#products" class="mobile-link block py-2 text-cream hover:text-gold-light border-b border-gold/10">Our Products</a>
+      <a href="#offers" class="mobile-link block py-2 text-cream hover:text-gold-light border-b border-gold/10">Special Offers</a>
+      <a href="#gallery" class="mobile-link block py-2 text-cream hover:text-gold-light border-b border-gold/10">Gallery</a>
+      <a href="#contact" class="mobile-link block py-2 text-cream hover:text-gold-light">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden">
+    <!-- Background Bakery Image -->
+    <img
+      src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1920&q=85"
+      alt="Freshly baked artisan bread and pastries"
+      class="absolute inset-0 w-full h-full object-cover"
+      onerror="this.src='https://placehold.co/1920x1080/111111/d4af37?text=FIVE+STAR+BAKERY'"
+    />
+    <!-- Dark Golden-Tinted Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/90 via-obsidian/75 to-obsidian"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-gold-dark/25 via-transparent to-gold-dark/25"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-20">
+      <!-- Prominent Circular Hero Logo + Instant Preview Upload -->
+      <div class="flex flex-col items-center mb-6">
+        <div class="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-full overflow-hidden logo-ring bg-obsidian shadow-[0_0_35px_rgba(212,175,55,0.45)] flex items-center justify-center">
+          <img
+            src="92117786-2ea8-4eb6-af5d-51dde220ef6c.jpg"
+            alt="FIVE STAR BAKERY Logo"
+            class="brand-logo-img w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none;" class="brand-logo-fallback w-full h-full items-center justify-center flex-col bg-obsidian text-gold-light">
+            <svg viewBox="0 0 64 64" class="w-16 h-16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="29" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="3 2"/>
+              <path d="M32 10l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L32 10z" fill="#ffd700"/>
+              <path d="M16 40c0-8 7-13 16-13s16 5 16 13H16z" fill="#d4af37"/>
+              <rect x="14" y="42" width="36" height="4" rx="2" fill="#ffd700"/>
+            </svg>
+            <span class="text-[9px] font-cinzel tracking-widest mt-0.5">5★ BAKERY</span>
+          </div>
+        </div>
+        <label for="logoUploadInput" class="mt-3 inline-flex items-center gap-1.5 text-[11px] text-gold-light/90 hover:text-gold-light bg-obsidian/75 border border-gold/40 px-3 py-1 rounded-full cursor-pointer transition">
+          <i class="fa-solid fa-image"></i>
+          <span>Preview Logo File</span>
+          <input type="file" id="logoUploadInput" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <!-- 5-Star Emblem Badge -->
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gold/60 bg-obsidian/70 backdrop-blur-sm mb-6">
+        <div class="flex text-gold-light text-xs gap-1">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <span class="text-xs font-medium tracking-[0.2em] uppercase text-gold-light">Premium Artisan Bakery</span>
+      </div>
+
+      <h2 class="font-cinzel text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-wide leading-tight mb-4">
+        Welcome to <span class="gold-text block mt-1">FIVE STAR BAKERY</span>
+      </h2>
+
+      <p class="font-playfair italic text-xl sm:text-2xl md:text-3xl text-gold-light mb-6">
+        Freshly Baked Happiness, Every Day!
+      </p>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-cream/85 leading-relaxed mb-9">
+        Indulge in luxury handcrafted cakes, melt-in-your-mouth pastries, warm golden bread, savory pizzas, crispy chicken patties, and refreshing drinks. Made daily with 100% pure ingredients and timeless baking craftsmanship.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#products" class="gold-btn px-9 py-4 rounded-full font-bold text-sm sm:text-base uppercase tracking-wider inline-flex items-center gap-2">
+          <span>Shop Now</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#offers" class="px-8 py-4 rounded-full border border-gold text-gold-light hover:bg-gold/15 font-semibold text-sm sm:text-base uppercase tracking-wider transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-tags"></i>
+          <span>View 20% Offer</span>
+        </a>
+      </div>
+
+      <!-- Hero Special Offer Ribbon Card -->
+      <div class="mt-12 inline-flex flex-col md:flex-row items-center gap-4 md:gap-8 bg-charcoal/90 backdrop-blur-md border border-gold/50 rounded-2xl px-6 sm:px-8 py-5 shadow-2xl">
+        <div class="text-center md:text-left">
+          <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Grand Bakery Special</p>
+          <p class="font-cinzel text-lg sm:text-2xl font-bold text-cream mt-0.5">
+            GET <span class="text-gold-light">20% OFF</span> ON ALL BAKERY ITEMS!
+          </p>
+        </div>
+        <div class="h-px w-full md:h-12 md:w-px bg-gold/30"></div>
+        <!-- Live Countdown Timer -->
+        <div class="flex items-center gap-3">
+          <div class="bg-obsidian border border-gold/40 rounded-xl px-3 py-2 min-w-[54px] text-center">
+            <span id="timerHours" class="block font-cinzel text-lg font-bold text-gold-light">11</span>
+            <span class="text-[10px] uppercase text-cream/70">Hrs</span>
+          </div>
+          <span class="text-gold font-bold">:</span>
+          <div class="bg-obsidian border border-gold/40 rounded-xl px-3 py-2 min-w-[54px] text-center">
+            <span id="timerMins" class="block font-cinzel text-lg font-bold text-gold-light">45</span>
+            <span class="text-[10px] uppercase text-cream/70">Min</span>
+          </div>
+          <span class="text-gold font-bold">:</span>
+          <div class="bg-obsidian border border-gold/40 rounded-xl px-3 py-2 min-w-[54px] text-center">
+            <span id="timerSecs" class="block font-cinzel text-lg font-bold text-gold-light">30</span>
+            <span class="text-[10px] uppercase text-cream/70">Sec</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR PRODUCTS SECTION -->
+  <section id="products" class="py-20 sm:py-24 bg-charcoal relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-gold text-xs uppercase tracking-[0.25em] font-semibold mb-2">Freshly Made With Love</p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold gold-text mb-4">Our Products</h2>
+        <div class="gold-divider max-w-xs mx-auto mb-5"></div>
+        <p class="text-cream/80 text-sm sm:text-base">
+          Every item includes our <strong class="text-gold-light">FLAT 20% DISCOUNT</strong> automatically applied in your shopping cart!
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="filterTabs" class="flex flex-wrap items-center justify-center gap-3 mb-12">
+        <button data-category="All" class="filter-btn active px-6 py-2.5 rounded-full text-sm font-semibold border border-gold bg-gold text-obsidian transition cursor-pointer">
+          All Items (12)
+        </button>
+        <button data-category="Cakes & Sweets" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold border border-gold/40 bg-obsidian text-cream hover:border-gold hover:text-gold-light transition cursor-pointer">
+          Cakes & Sweets
+        </button>
+        <button data-category="Bread & Savory" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold border border-gold/40 bg-obsidian text-cream hover:border-gold hover:text-gold-light transition cursor-pointer">
+          Bread & Savory
+        </button>
+        <button data-category="Drinks" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold border border-gold/40 bg-obsidian text-cream hover:border-gold hover:text-gold-light transition cursor-pointer">
+          Drinks
+        </button>
+      </div>
+
+      <!-- Products Grid (Populated by JS) -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SPECIAL OFFERS SECTION -->
+  <section id="offers" class="py-20 sm:py-24 bg-obsidian relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-gold text-xs uppercase tracking-[0.25em] font-semibold mb-2">Exclusive Deals</p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold gold-text mb-4">Special Offers</h2>
+        <div class="gold-divider max-w-xs mx-auto mb-5"></div>
+        <p class="text-cream/80 text-sm sm:text-base">
+          Celebrate every craving with our golden savings. Copy your promo code and enjoy premium quality for less.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <!-- Main Highlighted Offer Card -->
+        <div class="lg:col-span-2 gold-border-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-gold/10 blur-2xl"></div>
+          <div>
+            <span class="inline-block px-4 py-1.5 rounded-full bg-gold text-obsidian text-xs font-bold uppercase tracking-wider mb-5">
+              <i class="fa-solid fa-crown mr-1"></i> Featured Offer
+            </span>
+            <h3 class="font-cinzel text-2xl sm:text-4xl font-extrabold text-cream leading-snug mb-4">
+              GET <span class="gold-text">20% OFF</span> ON ALL BAKERY ITEMS!
+            </h3>
+            <p class="text-cream/80 text-sm sm:text-base max-w-xl mb-8">
+              From decadent Chocolate Cakes and Fresh Cream Cakes to crispy Chicken Patties, artisan Bread, Pizza, Fresh Milk, and Cold Drinks — enjoy an automatic 20% discount on every single order placed online today.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div class="flex items-center gap-3 bg-obsidian border border-dashed border-gold rounded-2xl px-5 py-3">
+              <span class="text-xs uppercase text-cream/60">Code:</span>
+              <span id="promoCodeText" class="font-cinzel text-xl font-bold text-gold-light tracking-widest">FIVE20</span>
+            </div>
+            <button
+              id="copyPromoBtn"
+              class="gold-btn px-7 py-3.5 rounded-2xl font-bold text-sm uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
+            >
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy Promo Code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Offer Card -->
+        <div class="gold-border-card rounded-3xl p-8 flex flex-col justify-between text-center">
+          <div>
+            <div class="w-16 h-16 mx-auto rounded-full bg-gold/15 border border-gold flex items-center justify-center text-gold-light text-2xl mb-5">
+              <i class="fa-solid fa-gift"></i>
+            </div>
+            <h3 class="font-cinzel text-2xl font-bold text-gold-light mb-3">Family Combo Box</h3>
+            <p class="text-cream/80 text-sm leading-relaxed mb-6">
+              Order 1 Chocolate Cake, 6 Cupcakes, 1 Pizza & 2 Cold Drinks and get your <strong class="text-gold-light">20% Discount</strong> plus complimentary gift wrapping!
+            </p>
+          </div>
+          <a href="#products" class="w-full py-3.5 rounded-2xl border border-gold text-gold-light hover:bg-gold hover:text-obsidian font-semibold text-sm uppercase tracking-wider transition">
+            Explore Menu
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about" class="py-20 sm:py-24 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Image Side -->
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden border-2 border-gold/50 shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1000&q=85"
+              alt="Five Star Bakery artisan baking"
+              class="w-full h-[380px] sm:h-[460px] object-cover"
+              onerror="this.src='https://placehold.co/800x600/111111/d4af37?text=Artisan+Craft'"
+            />
+          </div>
+          <!-- Floating Gold Logo Badge -->
+          <div class="absolute -bottom-6 -right-4 sm:right-6 w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden logo-ring bg-obsidian shadow-2xl flex items-center justify-center">
+            <img
+              src="92117786-2ea8-4eb6-af5d-51dde220ef6c.jpg"
+              alt="FIVE STAR BAKERY Logo"
+              class="brand-logo-img w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display:none;" class="brand-logo-fallback w-full h-full items-center justify-center flex-col bg-obsidian text-gold-light">
+              <p class="font-cinzel text-2xl font-extrabold gold-text leading-none">5★</p>
+              <p class="text-[9px] uppercase tracking-widest text-cream/80 mt-1">Quality</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Side -->
+        <div>
+          <p class="text-gold text-xs uppercase tracking-[0.25em] font-semibold mb-2">Our Heritage</p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-text mb-4">About FIVE STAR BAKERY</h2>
+          <div class="gold-divider max-w-[180px] mb-6"></div>
+          <p class="text-cream/85 text-sm sm:text-base leading-relaxed mb-5">
+            At <strong class="text-gold-light">FIVE STAR BAKERY</strong>, every sunrise begins with the aroma of warm golden bread, rich dark chocolate cakes, and flaky savory patties. We blend timeless artisan baking traditions with the finest pure butter, farm-fresh milk, and premium cocoa.
+          </p>
+          <p class="text-cream/75 text-sm sm:text-base leading-relaxed mb-7">
+            Whether you are celebrating a milestone with our signature Fresh Cream Cake or enjoying a quick bite with our Pizza, Sandwiches, and Cold Drinks, we promise five-star quality and freshly baked happiness every single day.
+          </p>
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="gold-border-card rounded-2xl p-4">
+              <p class="font-cinzel text-xl sm:text-2xl font-bold text-gold-light">100%</p>
+              <p class="text-[11px] text-cream/70 mt-1">Fresh Daily</p>
+            </div>
+            <div class="gold-border-card rounded-2xl p-4">
+              <p class="font-cinzel text-xl sm:text-2xl font-bold text-gold-light">20%</p>
+              <p class="text-[11px] text-cream/70 mt-1">Flat Discount</p>
+            </div>
+            <div class="gold-border-card rounded-2xl p-4">
+              <p class="font-cinzel text-xl sm:text-2xl font-bold text-gold-light">5★</p>
+              <p class="text-[11px] text-cream/70 mt-1">Pure Quality</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section id="gallery" class="py-20 sm:py-24 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-gold text-xs uppercase tracking-[0.25em] font-semibold mb-2">A Feast For The Eyes</p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold gold-text mb-4">Our Gallery</h2>
+        <div class="gold-divider max-w-xs mx-auto mb-5"></div>
+        <p class="text-cream/80 text-sm sm:text-base">Click any delicious treat to view it up close.</p>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+        <!-- Populated via JS for lightbox functionality -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US SECTION -->
+  <section id="contact" class="py-20 sm:py-24 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-gold text-xs uppercase tracking-[0.25em] font-semibold mb-2">Get In Touch</p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold gold-text mb-4">Contact Us</h2>
+        <div class="gold-divider max-w-xs mx-auto mb-5"></div>
+        <p class="text-cream/80 text-sm sm:text-base">
+          Have a custom cake order or special event? Send us a message and our team will gladly assist you.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <!-- Contact Info Cards -->
+        <div class="lg:col-span-2 space-y-5">
+          <div class="gold-border-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/40 text-gold-light flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-location-dot text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-cinzel font-bold text-gold-light mb-1">Bakery Address</h4>
+              <p class="text-sm text-cream/80">Main Shahrah-e-Faisal, Block 6, PECHS, Karachi, Pakistan</p>
+            </div>
+          </div>
+
+          <div class="gold-border-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/40 text-gold-light flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-phone text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-cinzel font-bold text-gold-light mb-1">Phone & WhatsApp</h4>
+              <p class="text-sm text-cream/80">+92 300 555 8899</p>
+              <p class="text-xs text-cream/60 mt-1">Available for instant orders</p>
+            </div>
+          </div>
+
+          <div class="gold-border-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/40 text-gold-light flex items-center justify-center shrink-0">
+              <i class="fa-regular fa-clock text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-cinzel font-bold text-gold-light mb-1">Opening Hours</h4>
+              <p class="text-sm text-cream/80">Monday – Sunday: 7:00 AM – 11:30 PM</p>
+              <p class="text-xs text-cream/60 mt-1">Fresh batches every 2 hours</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="lg:col-span-3 gold-border-card rounded-3xl p-6 sm:p-9">
+          <form id="contactForm" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gold-light mb-2">Full Name *</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  placeholder="Enter your name"
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold-light"
+                />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gold-light mb-2">Email Address *</label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold-light"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-gold-light mb-2">Phone Number *</label>
+              <input
+                type="tel"
+                id="contactPhone"
+                placeholder="03XX-XXXXXXX"
+                class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold-light"
+              />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-gold-light mb-2">Your Message *</label>
+              <textarea
+                id="contactMessage"
+                rows="4"
+                placeholder="Tell us about your order or inquiry..."
+                class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold-light resize-none"
+              ></textarea>
+            </div>
+            <button type="submit" class="gold-btn w-full sm:w-auto px-9 py-3.5 rounded-full font-bold text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-obsidian border-t border-gold/30 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-gold/20">
+        <!-- Footer Logo -->
+        <div class="flex items-center gap-4 text-center md:text-left">
+          <div class="w-16 h-16 rounded-full overflow-hidden logo-ring bg-obsidian flex items-center justify-center shrink-0">
+            <img
+              src="92117786-2ea8-4eb6-af5d-51dde220ef6c.jpg"
+              alt="FIVE STAR BAKERY Logo"
+              class="brand-logo-img w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display:none;" class="brand-logo-fallback w-full h-full items-center justify-center bg-obsidian text-gold-light font-cinzel font-bold text-lg">5★</div>
+          </div>
+          <div>
+            <h3 class="font-cinzel text-xl font-bold gold-text">FIVE STAR BAKERY</h3>
+            <p class="text-xs text-cream/70">Freshly Baked Happiness, Every Day!</p>
+          </div>
+        </div>
+
+        <!-- Footer Links -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm text-cream/80">
+          <a href="#home" class="hover:text-gold-light transition">Home</a>
+          <a href="#about" class="hover:text-gold-light transition">About Us</a>
+          <a href="#products" class="hover:text-gold-light transition">Products</a>
+          <a href="#offers" class="hover:text-gold-light transition">Special Offers</a>
+          <a href="#gallery" class="hover:text-gold-light transition">Gallery</a>
+          <a href="#contact" class="hover:text-gold-light transition">Contact</a>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="flex items-center gap-3">
+          <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full border border-gold/40 text-gold-light hover:bg-gold hover:text-obsidian flex items-center justify-center transition">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full border border-gold/40 text-gold-light hover:bg-gold hover:text-obsidian flex items-center justify-center transition">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#" aria-label="WhatsApp" class="w-10 h-10 rounded-full border border-gold/40 text-gold-light hover:bg-gold hover:text-obsidian flex items-center justify-center transition">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-cream/60 pt-7">
+        &copy; <span id="year"></span> <strong class="text-gold-light">FIVE STAR BAKERY</strong>. All Rights Reserved. Crafted with golden perfection.
+      </p>
+    </div>
+  </footer>
+
+  <!-- SHOPPING CART SLIDE-OUT DRAWER -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden"></div>
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-charcoal border-l border-gold/40 z-50 flex flex-col translate-x-full shadow-2xl"
+  >
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-6 py-5 border-b border-gold/30 bg-obsidian">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-bag-shopping text-gold-light text-xl"></i>
+        <h3 class="font-cinzel text-lg font-bold gold-text">Your Cart</h3>
+      </div>
+      <button id="closeCartBtn" class="w-9 h-9 rounded-full border border-gold/40 text-gold-light hover:bg-gold/15 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      <!-- Empty state or items injected by JS -->
+    </div>
+
+    <!-- Drawer Footer Summary -->
+    <div class="border-t border-gold/30 bg-obsidian px-6 py-5 space-y-3">
+      <div class="flex justify-between text-sm text-cream/80">
+        <span>Subtotal (Original)</span>
+        <span id="cartSubtotal">Rs. 0</span>
+      </div>
+      <div class="flex justify-between text-sm text-emerald-400 font-semibold">
+        <span>20% Discount (FIVE20)</span>
+        <span id="cartDiscount">- Rs. 0</span>
+      </div>
+      <div class="h-px bg-gold/25"></div>
+      <div class="flex justify-between items-center">
+        <span class="font-cinzel font-bold text-cream">Final Total</span>
+        <span id="cartTotal" class="font-cinzel text-2xl font-extrabold gold-text">Rs. 0</span>
+      </div>
+      <button
+        id="checkoutBtn"
+        class="gold-btn w-full py-3.5 rounded-full font-bold text-sm uppercase tracking-wider mt-2 cursor-pointer"
+      >
+        Place Order
+      </button>
+    </div>
+  </aside>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4">
+    <button id="closeLightbox" class="absolute top-5 right-5 w-11 h-11 rounded-full border border-gold text-gold-light hover:bg-gold hover:text-obsidian flex items-center justify-center text-xl cursor-pointer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="max-w-3xl w-full text-center">
+      <img id="lightboxImg" src="" alt="" class="max-h-[75vh] mx-auto rounded-2xl border-2 border-gold shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="font-cinzel text-gold-light text-lg mt-4"></p>
+    </div>
+  </div>
+
+  <!-- ORDER CONFIRMATION MODAL -->
+  <div id="orderModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-charcoal border-2 border-gold rounded-3xl max-w-md w-full p-8 text-center shadow-2xl">
+      <div class="w-16 h-16 mx-auto rounded-full bg-gold/20 border border-gold text-gold-light flex items-center justify-center text-3xl mb-4">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-cinzel text-2xl font-bold gold-text mb-2">Order Confirmed!</h3>
+      <p class="text-sm text-cream/80 mb-5">
+        Thank you for ordering from <strong class="text-gold-light">FIVE STAR BAKERY</strong>! Your 20% discount has been applied and our bakers are preparing your fresh delights.
+      </p>
+      <p id="orderSummaryText" class="bg-obsidian border border-gold/30 rounded-xl py-3 px-4 text-sm text-gold-light font-semibold mb-6"></p>
+      <button id="closeOrderModal" class="gold-btn px-8 py-3 rounded-full font-bold text-sm uppercase tracking-wider cursor-pointer">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden bg-obsidian border border-gold text-gold-light px-6 py-3 rounded-full shadow-2xl text-sm font-medium items-center gap-2"
+  >
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Notification</span>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Product Catalog (12 Featured Items)
+    const products = [
+      {
+        id: 1,
+        name: "Chocolate Cake",
+        category: "Cakes & Sweets",
+        price: 1800,
+        desc: "Rich, moist dark chocolate sponge layered with silky ganache.",
+        img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Fresh Cream Cake",
+        category: "Cakes & Sweets",
+        price: 1600,
+        desc: "Fluffy vanilla sponge frosted with fresh whipped dairy cream.",
+        img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Chocolate Cupcakes",
+        category: "Cakes & Sweets",
+        price: 650,
+        desc: "Box of 4 decadent chocolate cupcakes topped with golden swirls.",
+        img: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "Butter",
+        category: "Bread & Savory",
+        price: 550,
+        desc: "Pure creamy golden bakery butter churned fresh for rich flavor.",
+        img: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "Fresh Bread",
+        category: "Bread & Savory",
+        price: 220,
+        desc: "Soft, golden-crust artisan loaf baked fresh every morning.",
+        img: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "Chocolate Donuts",
+        category: "Cakes & Sweets",
+        price: 450,
+        desc: "Glazed soft donuts dipped in rich melted chocolate.",
+        img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: "Cookies",
+        category: "Cakes & Sweets",
+        price: 500,
+        desc: "Crispy-edged golden butter & chocolate chip cookies.",
+        img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: "Pizza",
+        category: "Bread & Savory",
+        price: 1250,
+        desc: "Cheesy oven-baked bakery pizza loaded with seasoned chicken.",
+        img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 9,
+        name: "Chicken Patties",
+        category: "Bread & Savory",
+        price: 380,
+        desc: "Golden flaky puff pastry filled with creamy spiced chicken.",
+        img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 10,
+        name: "Sandwiches",
+        category: "Bread & Savory",
+        price: 420,
+        desc: "Freshly layered club sandwiches with crisp veggies & mayo.",
+        img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 11,
+        name: "Milk",
+        category: "Drinks",
+        price: 260,
+        desc: "Pure chilled farm-fresh full cream milk (1 Litre bottle).",
+        img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 12,
+        name: "Cold Drinks",
+        category: "Drinks",
+        price: 180,
+        desc: "Ice-cold refreshing beverages to pair with your bakery treats.",
+        img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const galleryItems = [
+      { title: "Royal Chocolate Cake", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" },
+      { title: "Artisan Golden Bread", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" },
+      { title: "Gourmet Cupcakes", img: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=80" },
+      { title: "Glazed Chocolate Donuts", img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" },
+      { title: "Oven-Baked Pizza", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" },
+      { title: "Fresh Butter Cookies", img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    let cart = [];
+
+    // Utility: Show Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Format currency in PKR
+    function formatPKR(amount) {
+      return `Rs. ${Math.round(amount).toLocaleString()}`;
+    }
+
+    // Render Product Cards
+    function renderProducts(category = "All") {
+      const grid = document.getElementById('productsGrid');
+      const filtered = category === "All" ? products : products.filter(p => p.category === category);
+
+      grid.innerHTML = filtered.map(item => {
+        const discounted = Math.round(item.price * 0.8);
+        return `
+          <div class="gold-border-card rounded-2xl overflow-hidden flex flex-col group">
+            <div class="relative h-52 overflow-hidden bg-obsidian">
+              <img
+                src="${item.img}"
+                alt="${item.name}"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/600x400/111111/d4af37?text=${encodeURIComponent(item.name)}'"
+              />
+              <span class="absolute top-3 left-3 bg-gold-light text-obsidian text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">
+                20% OFF
+              </span>
+              <span class="absolute top-3 right-3 bg-obsidian/80 border border-gold/40 text-cream text-[10px] px-2.5 py-1 rounded-full">
+                ${item.category}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-cinzel text-lg font-bold text-gold-light mb-1">${item.name}</h3>
+                <p class="text-xs text-cream/70 leading-relaxed mb-4">${item.desc}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-gold/20">
+                <div>
+                  <span class="block text-xs text-cream/50 line-through">${formatPKR(item.price)}</span>
+                  <span class="font-cinzel text-lg font-bold text-gold-light">${formatPKR(discounted)}</span>
+                </div>
+                <button
+                  onclick="addToCart(${item.id})"
+                  class="gold-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer"
+                >
+                  <i class="fa-solid fa-plus mr-1"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Category Filter Tabs
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-gold', 'text-obsidian', 'border-gold');
+          b.classList.add('bg-obsidian', 'text-cream', 'border-gold/40');
+        });
+        btn.classList.add('bg-gold', 'text-obsidian', 'border-gold');
+        btn.classList.remove('bg-obsidian', 'text-cream', 'border-gold/40');
+        renderProducts(btn.dataset.category);
+      });
+    });
+
+    // Cart Functions
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`${product.name} added to cart (20% OFF)!`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-cream/60">
+            <i class="fa-solid fa-bag-shopping text-4xl text-gold/40 mb-3"></i>
+            <p class="font-cinzel text-gold-light">Your cart is empty</p>
+            <p class="text-xs mt-1">Add delicious items to enjoy 20% off!</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="flex gap-3 bg-obsidian border border-gold/25 rounded-2xl p-3">
+            <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="text-sm font-semibold text-cream truncate">${item.name}</h4>
+                <button onclick="removeFromCart(${item.id})" class="text-cream/40 hover:text-red-400 text-xs cursor-pointer">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+              <p class="text-xs text-gold-light font-semibold mt-0.5">${formatPKR(item.price * 0.8)} <span class="text-cream/40 line-through font-normal ml-1">${formatPKR(item.price)}</span></p>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-full border border-gold/40 text-gold-light hover:bg-gold/20 text-xs cursor-pointer">-</button>
+                <span class="text-xs font-bold px-1">${item.qty}</span>
+                <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-full border border-gold/40 text-gold-light hover:bg-gold/20 text-xs cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const discount = subtotal * 0.2;
+      const total = subtotal - discount;
+
+      document.getElementById('cartSubtotal').textContent = formatPKR(subtotal);
+      document.getElementById('cartDiscount').textContent = `- ${formatPKR(discount)}`;
+      document.getElementById('cartTotal').textContent = formatPKR(total);
+    }
+
+    // Drawer Open / Close
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    function openCart() {
+      cartOverlay.classList.remove('hidden');
+      cartDrawer.classList.remove('translate-x-full');
+    }
+    function closeCart() {
+      cartOverlay.classList.add('hidden');
+      cartDrawer.classList.add('translate-x-full');
+    }
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // Checkout Modal
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast("Please add at least one item to checkout.");
+        return;
+      }
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const finalTotal = subtotal * 0.8;
+      document.getElementById('orderSummaryText').textContent =
+        `Final Total Paid: ${formatPKR(finalTotal)} (Saved ${formatPKR(subtotal * 0.2)})`;
+      closeCart();
+      const modal = document.getElementById('orderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      cart = [];
+      updateCartUI();
+    });
+
+    document.getElementById('closeOrderModal').addEventListener('click', () => {
+      const modal = document.getElementById('orderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    // Copy Promo Code (iframe-safe execCommand)
+    document.getElementById('copyPromoBtn').addEventListener('click', () => {
+      const code = document.getElementById('promoCodeText').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Promo code "${code}" copied! 20% OFF applied.`);
+    });
+
+    // Gallery Render & Lightbox
+    const galleryGrid = document.getElementById('galleryGrid');
+    galleryGrid.innerHTML = galleryItems.map(item => `
+      <div class="relative rounded-2xl overflow-hidden border border-gold/30 group cursor-pointer" onclick="openLightbox('${item.img}', '${item.title}')">
+        <img
+          src="${item.img}"
+          alt="${item.title}"
+          class="w-full h-52 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+        />
+        <div class="absolute inset-0 bg-obsidian/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+          <div class="text-center px-3">
+            <i class="fa-solid fa-magnifying-glass-plus text-gold-light text-2xl mb-1"></i>
+            <p class="font-cinzel text-sm text-cream font-semibold">${item.title}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    function openLightbox(src, title) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = title;
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    document.getElementById('closeLightbox').addEventListener('click', () => {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('fa-bars');
+      menuIcon.classList.toggle('fa-xmark');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.add('fa-bars');
+        menuIcon.classList.remove('fa-xmark');
+      });
+    });
+
+    // Contact Form Validation
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const phone = document.getElementById('contactPhone').value.trim();
+      const msg = document.getElementById('contactMessage').value.trim();
+
+      if (!name || !email || !phone || !msg) {
+        showToast("Please fill in all required fields.");
+        return;
+      }
+      showToast(`Thank you ${name}! Your message has been sent.`);
+      e.target.reset();
+    });
+
+    // Live Offer Countdown Timer
+    let totalSeconds = 11 * 3600 + 45 * 60 + 30;
+    setInterval(() => {
+      totalSeconds = totalSeconds > 0 ? totalSeconds - 1 : 12 * 3600;
+      const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      document.getElementById('timerHours').textContent = hrs;
+      document.getElementById('timerMins').textContent = mins;
+      document.getElementById('timerSecs').textContent = secs;
+    }, 1000);
+
+    // Initialize
+    document.getElementById('logoUploadInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.querySelectorAll('.brand-logo-img').forEach(img => {
+          img.src = ev.target.result;
+          img.style.display = 'block';
+        });
+        document.querySelectorAll('.brand-logo-fallback').forEach(fb => {
+          fb.style.display = 'none';
+        });
+        showToast("Logo updated across the entire website!");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
